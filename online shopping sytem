@@ -1,0 +1,80 @@
+# Product dictionary
+products = {
+    "pen": 20,
+    "bag": 600,
+    "laptop": 50000,
+    "book": 200,
+    "watch": 1500
+}
+
+cart = []
+
+while True:
+    print("\n===== ONLINE SHOPPING CART =====")
+    print("1. Display Products")
+    print("2. Add Product")
+    print("3. Remove Product")
+    print("4. Display Unique Products")
+    print("5. Display Quantity")
+    print("6. Calculate Bill")
+    print("7. Exit")
+
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        print("Available Products:", products)
+
+    elif choice == 2:
+        name = input("Enter product name: ").lower().strip()
+
+        if name in products:
+            cart.append(name)
+            print("Product added!")
+        else:
+            print("Product not available!")
+
+    elif choice == 3:
+        name = input("Enter product to remove: ").lower().strip()
+
+        if name in cart:
+            cart.remove(name)
+            print("Product removed!")
+        else:
+            print("Product not in cart!")
+
+    elif choice == 4:
+        unique = set(cart)
+        print("Unique products:", ", ".join(sorted(unique)))
+
+    elif choice == 5:
+        quantity = {}
+
+        for item in cart:
+            quantity[item] = quantity.get(item, 0) + 1
+
+        print("Quantity:", quantity)
+
+    elif choice == 6:
+        total = 0
+
+        for item in cart:
+            total = total + products[item]
+
+        print("Total: ₹", total)
+
+        if total > 1000:
+            discount = total * 10 / 100
+            final_amount = total - discount
+
+            print("Discount: ₹", discount)
+            print("Amount after discount: ₹", final_amount)
+        else:
+            print("No discount")
+            print("Final amount: ₹", total)
+
+    elif choice == 7:
+        print("Thank you for shopping!")
+        break
+
+    else:
+        print("Invalid choice!")

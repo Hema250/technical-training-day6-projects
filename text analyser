@@ -1,0 +1,33 @@
+import string
+text = input("Enter a paragraph: ")
+# a) Convert to lowercase and remove punctuation
+text = text.lower()
+for p in string.punctuation:
+    text = text.replace(p, "")
+# b) Split into words
+words = text.split()
+# c) Total number of words
+print("Total words:", len(words))
+# d) Find unique words
+unique = set(words)
+print("Unique words:", len(unique))
+# e) Count frequency using dictionary
+freq = {}
+for word in words:
+    freq[word] = freq.get(word, 0) + 1
+# f) Ignore is and and
+new_freq = {}
+for word in freq:
+    if word != "is" and word != "and":
+        new_freq[word] = freq[word]
+if new_freq:
+    most = max(new_freq, key=new_freq.get)
+    print("Most frequent word:", most,"(", new_freq[most], "times)")
+else:
+    print("No words available")
+# g) Words occurring only once
+once = []
+for word in freq:
+    if freq[word] == 1:
+        once.append(word)
+print("Words occurring once:", sorted(once))

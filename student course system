@@ -1,0 +1,82 @@
+
+students = {}
+registration_order = []
+while True:
+    print("\n===== STUDENT COURSE REGISTRATION =====")
+    print("1. Register Student")
+    print("2. Add Courses")
+    print("3. Search Student")
+    print("4. Common Courses")
+    print("5. Display All Unique Courses")
+    print("6. Remove Course")
+    print("7. Display All Students")
+    print("8. Exit")
+    choice = int(input("Enter your choice: "))
+    if choice == 1:
+        name = input("Enter student name: ")
+        name = name.strip().title()
+        if name not in students:
+            students[name] = set()
+            registration_order.append(name)
+            print("Student registered successfully!")
+            courses = input("Enter courses (comma separated): ")
+            course_list = courses.split(",")
+            for course in course_list:
+                course = course.strip().title()
+                if course:
+                    students[name].add(course)
+        else:
+            print("Student already exists!")
+    elif choice == 2:
+        name = input("Enter student name: ")
+        name = name.strip().title()
+        if name in students:
+            courses = input("Enter courses: ")
+            course_list = courses.split(",")
+            for course in course_list:
+                course = course.strip().title()
+                if course:
+                    students[name].add(course)
+            print("Courses added successfully!")
+        else:
+            print("Student not found!")
+    elif choice == 3:
+        name = input("Enter student name: ")
+        name = name.strip().title()
+        if name in students:
+            print(name + ":", ", ".join(sorted(students[name])))
+        else:
+            print("Student not found!")
+    elif choice == 4:
+        name1 = input("Enter first student name: ").strip().title()
+        name2 = input("Enter second student name: ").strip().title()
+        if name1 in students and name2 in students:
+            common = students[name1] & students[name2]
+            print("Common courses:", ", ".join(sorted(common)))
+        else:
+            print("Student not found!")
+    elif choice == 5:
+        all_courses = set()
+        for courses in students.values():
+            all_courses.update(courses)
+        print("All courses:", ", ".join(sorted(all_courses)))
+    elif choice == 6:
+        name = input("Enter student name: ").strip().title()
+        if name in students:
+            course = input("Enter course to remove: ").strip().title()
+            if course in students[name]:
+                students[name].remove(course)
+                print("Course removed successfully!")
+                print(name + ":", ", ".join(sorted(students[name])))
+            else:
+                print("Course not found!")
+        else:
+            print("Student not found!")
+    elif choice == 7:
+        for name in registration_order:
+            print(name + ":", ", ".join(sorted(students[name])))
+    elif choice == 8:
+        print("Thank you!")
+        break
+    else:
+        print("Invalid choice! Try again.")
